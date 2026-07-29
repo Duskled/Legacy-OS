@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Connect to the Legacy Apprentice robot through the local Wi-Fi network."
+    >
+
+    <title>Legacy Apprentice</title>
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Oswald:wght@500;600;700&family=Squada+One&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+</head>
+
+<body>
+
+    <main class="landing-page">
+
+        <canvas
+    class="smoke-canvas"
+    id="smoke-canvas"
+    aria-hidden="true"
+></canvas>
+
+        <!-- Decorative workshop scene -->
+        <div
+            class="workshop-scene"
+            aria-hidden="true"
+        >
+            <img
+                class="scene-element scene-element--silver"
+                src="assets/elements/silver.svg"
+                alt=""
+                draggable="false"
+            >
+
+            <img
+    class="scene-element silver-top-right silver-top-right--back"
+    src="assets/elements/silver.svg"
+    alt=""
+    draggable="false"
+>
+
+<img
+    class="scene-element silver-top-right silver-top-right--middle"
+    src="assets/elements/silver.svg"
+    alt=""
+    draggable="false"
+>
+
+<img
+    class="scene-element silver-top-right silver-top-right--front"
+    src="assets/elements/silver.svg"
+    alt=""
+    draggable="false"
+>
+
+            <img
+                class="scene-element scene-element--wood"
+                src="assets/elements/wood.svg"
+                alt=""
+                draggable="false"
+            >
+
+            <img
+                class="scene-element scene-element--button-base"
+                src="assets/elements/button.svg"
+                alt=""
+                draggable="false"
+            >
+        </div>
+
+        <!-- Main interactive content -->
+        <section class="landing-content">
+
+            <header class="brand">
+                <h1>Legacy Apprentice</h1>
+            </header>
+
+            <div class="connection-area">
+
+                <button
+                    class="connect-button"
+                    id="connect-button"
+                    type="button"
+                    aria-describedby="connection-instructions"
+                >
+                    <span class="connect-button__label">
+                        CONNECT ROBOT
+                    </span>
+                </button>
+
+                <p
+                    class="connection-status"
+                    id="connection-status"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></p>
+
+            </div>
+
+            <div
+                class="connection-instructions"
+                id="connection-instructions"
+            >
+                <p>
+                    Connect both devices to the<br>Wi-Fi network.
+                </p>
+
+                <p>
+                    Robot will be discovered<br>automatically.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <noscript>
+        <p class="javascript-warning">
+            JavaScript is required to connect to Legacy Apprentice.
+        </p>
+    </noscript>
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

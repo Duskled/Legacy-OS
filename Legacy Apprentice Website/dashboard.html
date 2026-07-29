@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Legacy Apprentice | Dashboard</title>
+
+
+    <!-- =========================================
+         FONTS
+    ========================================== -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Oswald:wght@400;500;600;700&family=Squada+One&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =========================================
+         DASHBOARD CSS
+    ========================================== -->
+
+    <link
+        rel="stylesheet"
+        href="css/dashboard.css"
+    >
+
+</head>
+
+
+<body>
+
+    <div class="dashboard-layout">
+
+
+        <!-- =====================================
+             SHARED BACKGROUND
+        ====================================== -->
+
+        <canvas
+    class="smoke-canvas"
+    id="smoke-canvas"
+    aria-hidden="true"
+></canvas>
+
+
+        <!-- =====================================
+             SIDEBAR
+        ====================================== -->
+
+        <aside class="sidebar">
+
+            <header class="sidebar__header">
+
+                <a
+                    class="sidebar__brand"
+                    href="index.html"
+                    aria-label="Legacy Apprentice home"
+                >
+                    <span>Legacy</span>
+                    <span>Apprentice</span>
+                </a>
+
+                <p class="sidebar__label">
+                    Dashboard
+                </p>
+
+            </header>
+
+
+            <nav
+                class="sidebar__navigation"
+                aria-label="Dashboard navigation"
+            >
+
+                <button
+                    class="nav-item active"
+                    type="button"
+                    data-page="dashboard"
+                    aria-current="page"
+                >
+                    <span>Dashboard</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    type="button"
+                    data-page="control"
+                >
+                    <span>Control</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    type="button"
+                    data-page="assistant"
+                >
+                    <span>Assistant</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    type="button"
+                    data-page="learning"
+                >
+                    <span>Learning</span>
+                </button>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- =====================================
+             MAIN CONTENT
+        ====================================== -->
+
+        <main class="dashboard-main">
+
+
+            <!-- =================================
+                 DASHBOARD PAGE
+            ================================== -->
+
+            <section
+                class="dashboard-view active"
+                id="dashboard-view"
+                data-page-content="dashboard"
+            >
+
+                <header class="dashboard-intro">
+
+                    <h1>
+                        <span>Good</span>
+                        <span>Afternoon</span>
+                    </h1>
+
+
+                    <p class="dashboard-intro__welcome">
+                        Welcome to Legacy Apprentice.
+                    </p>
+
+
+                    <p class="dashboard-intro__description">
+                        Connect a Legacy Apprentice robot from the landing page
+                        to begin monitoring and interacting with your robot.
+                    </p>
+
+                </header>
+
+
+                <!-- =============================
+                     ROBOT MODES
+                ============================== -->
+
+                <div class="mode-grid">
+
+    <button
+        class="mode-card"
+        type="button"
+        aria-label="Learn Mode unavailable while waiting for robot"
+        data-mode="learn"
+    aria-pressed="false"
+    >
+        <img
+            class="mode-card__circle"
+            src="assets/elements/mode-circle.svg"
+            alt=""
+            draggable="false"
+        >
+
+        <span class="mode-card__button">
+            <img
+                src="assets/elements/button.svg"
+                alt=""
+                draggable="false"
+            >
+            
+
+            <span>Learn Mode</span>
+        </span>
+    </button>
+
+
+    <button
+        class="mode-card"
+        type="button"
+        aria-label="Teach Mode unavailable while waiting for robot"
+        data-mode="teach"
+    aria-pressed="false"
+    >
+        <img
+            class="mode-card__circle"
+            src="assets/elements/mode-circle.svg"
+            alt=""
+            draggable="false"
+        >
+
+        <span class="mode-card__button">
+            <img
+                src="assets/elements/button.svg"
+                alt=""
+                draggable="false"
+            >
+
+            <span>Teach Mode</span>
+        </span>
+    </button>
+
+
+    <button
+        class="mode-card"
+        type="button"
+        aria-label="Assist Mode unavailable while waiting for robot"
+        data-mode="assist"
+    aria-pressed="false"
+    >
+        <img
+            class="mode-card__circle"
+            src="assets/elements/mode-circle.svg"
+            alt=""
+            draggable="false"
+        >
+
+        <span class="mode-card__button">
+            <img
+                src="assets/elements/button.svg"
+                alt=""
+                draggable="false"
+            >
+
+            <span>Assist Mode</span>
+        </span>
+    </button>
+
+</div>
+
+
+                <!-- =============================
+                     ROBOT STATUS
+                ============================== -->
+
+                <p
+                    class="robot-waiting-status"
+                    role="status"
+                    aria-live="polite"
+                >
+                    Waiting for robot...
+                </p>
+
+            </section>
+
+
+            <!-- =================================
+     CONTROL PAGE
+================================== -->
+
+<section
+    class="dashboard-view"
+    id="control-view"
+    data-page-content="control"
+    hidden
+>
+
+    <header class="page-intro">
+
+        <h1>MANUAL CONTROL</h1>
+
+        <p class="page-intro__status">
+            No active robot session.
+        </p>
+
+        <p class="page-intro__description">
+            Movement, camera and arm controls will become available
+            after a successful robot connection.
+        </p>
+
+    </header>
+
+
+    <div class="control-workspace">
+
+
+        <!-- =============================
+             CAMERA AREA
+        ============================== -->
+
+        <section class="control-camera-area">
+
+            <header class="control-heading">
+
+                <div>
+                    <h2>Live Camera</h2>
+
+                    <p>
+                        Robot navigation camera
+                    </p>
+                </div>
+
+                <span class="control-heading__state">
+                    Waiting for robot
+                </span>
+
+            </header>
+
+
+            <div class="camera-frame">
+
+                <div class="camera-frame__message">
+
+                    <strong>
+                        Camera feed unavailable
+                    </strong>
+
+                    <p>
+                        Connect Legacy Apprentice to begin streaming.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================
+             CONTROL AREA
+        ============================== -->
+
+        <section class="control-tools">
+
+
+            <!-- Movement Controls -->
+
+            <div class="control-block">
+
+                <header class="control-heading control-heading--compact">
+
+                    <div>
+                        <h2>Movement</h2>
+
+                        <p>
+                            Drive and turn the wheeled base.
+                        </p>
+                    </div>
+
+                </header>
+
+
+                <div
+                    class="movement-pad"
+                    aria-disabled="true"
+                >
+
+                    <button
+                        class="robot-control-button movement-forward"
+                        type="button"
+                        disabled
+                    >
+                        Forward
+                    </button>
+
+
+                    <button
+                        class="robot-control-button movement-left"
+                        type="button"
+                        disabled
+                    >
+                        Turn Left
+                    </button>
+
+
+                    <button
+                        class="robot-control-button movement-stop"
+                        type="button"
+                        disabled
+                    >
+                        Stop
+                    </button>
+
+
+                    <button
+                        class="robot-control-button movement-right"
+                        type="button"
+                        disabled
+                    >
+                        Turn Right
+                    </button>
+
+
+                    <button
+                        class="robot-control-button movement-backward"
+                        type="button"
+                        disabled
+                    >
+                        Reverse
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="control-divider"
+                aria-hidden="true"
+            ></div>
+
+
+            <!-- Arm Controls -->
+
+            <div class="control-block">
+
+                <header class="control-heading control-heading--compact">
+
+                    <div>
+                        <h2>Arm and Gripper</h2>
+
+                        <p>
+                            Position the arm and operate the gripper.
+                        </p>
+                    </div>
+
+                </header>
+
+
+                <div
+                    class="arm-control-grid"
+                    aria-disabled="true"
+                >
+
+                    <button
+                        class="robot-control-button"
+                        type="button"
+                        disabled
+                    >
+                        Raise Arm
+                    </button>
+
+                    <button
+                        class="robot-control-button"
+                        type="button"
+                        disabled
+                    >
+                        Lower Arm
+                    </button>
+
+                    <button
+                        class="robot-control-button"
+                        type="button"
+                        disabled
+                    >
+                        Rotate Left
+                    </button>
+
+                    <button
+                        class="robot-control-button"
+                        type="button"
+                        disabled
+                    >
+                        Rotate Right
+                    </button>
+
+                    <button
+                        class="robot-control-button"
+                        type="button"
+                        disabled
+                    >
+                        Open Gripper
+                    </button>
+
+                    <button
+                        class="robot-control-button"
+                        type="button"
+                        disabled
+                    >
+                        Close Gripper
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</section>
+
+
+            <!-- =================================
+     ASSISTANT PAGE
+================================== -->
+
+<section
+    class="dashboard-view"
+    id="assistant-view"
+    data-page-content="assistant"
+    hidden
+>
+
+    <header class="page-intro">
+
+        <h1>LEGACY ASSISTANT</h1>
+
+        <p class="page-intro__status">
+            Assistant unavailable.
+        </p>
+
+        <p class="page-intro__description">
+            Connect Legacy Apprentice to ask questions, review learned
+            crafts and issue natural-language robot commands.
+        </p>
+
+    </header>
+
+
+    <div class="assistant-workspace">
+
+
+        <!-- =============================
+             CAPABILITIES
+        ============================== -->
+
+        <section class="assistant-capabilities-area">
+
+            <header class="assistant-section-heading">
+
+                <div>
+                    <h2>Assistant Capabilities</h2>
+
+                    <p>
+                        Functions available after connecting the robot.
+                    </p>
+                </div>
+
+                <span class="assistant-section-heading__state">
+                    Waiting for robot
+                </span>
+
+            </header>
+
+
+            <div class="assistant-capabilities-list">
+
+                <div class="assistant-capability">
+
+                    <span class="assistant-capability__number">
+                        01
+                    </span>
+
+                    <div>
+                        <h3>Craft Knowledge</h3>
+
+                        <p>
+                            Ask questions about learned tools,
+                            materials and craft processes.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="assistant-capability">
+
+                    <span class="assistant-capability__number">
+                        02
+                    </span>
+
+                    <div>
+                        <h3>Robot Commands</h3>
+
+                        <p>
+                            Give instructions using ordinary
+                            natural language.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="assistant-capability">
+
+                    <span class="assistant-capability__number">
+                        03
+                    </span>
+
+                    <div>
+                        <h3>Process Review</h3>
+
+                        <p>
+                            Review stored steps, tools and learned
+                            demonstrations.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================
+             CONVERSATION
+        ============================== -->
+
+        <section class="assistant-conversation">
+
+            <header class="assistant-conversation__header">
+
+                <div>
+                    <h2>Conversation</h2>
+
+                    <p>
+                        No active robot session
+                    </p>
+                </div>
+
+            </header>
+
+
+            <div
+                class="assistant-message-area"
+                aria-live="polite"
+            >
+
+                <div class="assistant-empty-message">
+
+                    <strong>
+                        Assistant unavailable
+                    </strong>
+
+                    <p>
+                        Connect Legacy Apprentice from the landing page
+                        to begin a conversation.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form
+                class="assistant-composer"
+                id="assistant-form"
+            >
+
+                <label
+                    class="visually-hidden"
+                    for="assistant-input"
+                >
+                    Message Legacy Assistant
+                </label>
+
+                <input
+                    id="assistant-input"
+                    type="text"
+                    placeholder="Waiting for robot..."
+                    autocomplete="off"
+                    disabled
+                >
+
+                <button
+                    class="assistant-send-button"
+                    type="submit"
+                    disabled
+                >
+
+                    <img
+                        src="assets/elements/button.svg"
+                        alt=""
+                        draggable="false"
+                    >
+
+                    <span>Send</span>
+
+                </button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</section>
+
+
+            <!-- =================================
+     LEARNING PAGE
+================================== -->
+
+<section
+    class="dashboard-view"
+    id="learning-view"
+    data-page-content="learning"
+    hidden
+>
+
+    <header class="page-intro">
+
+        <h1>LEARNING MODE</h1>
+
+        <p class="page-intro__status">
+            No learning sessions available.
+        </p>
+
+        <p class="page-intro__description">
+            Recorded craft demonstrations and processed learning
+            sessions will appear here after connecting the robot.
+        </p>
+
+    </header>
+
+
+    <div class="learning-workspace">
+
+
+        <!-- =============================
+             LEARNING PROCESS
+        ============================== -->
+
+        <section class="learning-process-area">
+
+            <header class="learning-section-heading">
+
+                <div>
+                    <h2>Learning Process</h2>
+
+                    <p>
+                        How Legacy Apprentice observes and stores
+                        traditional craft knowledge.
+                    </p>
+                </div>
+
+                <span class="learning-section-heading__state">
+                    Waiting for robot
+                </span>
+
+            </header>
+
+
+            <div class="learning-process-grid">
+
+
+                <article class="learning-process-step">
+
+                    <span class="learning-process-step__number">
+                        01
+                    </span>
+
+                    <div>
+                        <h3>Observe</h3>
+
+                        <p>
+                            Record the artisan, tools, materials and
+                            actions during the demonstration.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="learning-process-step">
+
+                    <span class="learning-process-step__number">
+                        02
+                    </span>
+
+                    <div>
+                        <h3>Process</h3>
+
+                        <p>
+                            Identify important actions, tool usage and
+                            the correct sequence of steps.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="learning-process-step">
+
+                    <span class="learning-process-step__number">
+                        03
+                    </span>
+
+                    <div>
+                        <h3>Remember</h3>
+
+                        <p>
+                            Organize and store the completed craft
+                            knowledge for future use.
+                        </p>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================
+             LEARNING SESSIONS
+        ============================== -->
+
+        <section class="learning-session-area">
+
+            <header class="learning-session-header">
+
+                <div>
+                    <h2>Learning Sessions</h2>
+
+                    <p>
+                        Recorded demonstrations and processed craft steps
+                    </p>
+                </div>
+
+            </header>
+
+
+            <div class="learning-session-frame">
+
+                <div
+                    class="learning-notebook-mark"
+                    aria-hidden="true"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+
+                <div class="learning-empty-message">
+
+                    <strong>
+                        No sessions recorded
+                    </strong>
+
+                    <p>
+                        A new learning session will appear here after
+                        Legacy Apprentice records and processes a craft
+                        demonstration.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</section>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================================
+         DASHBOARD JAVASCRIPT
+    ========================================== -->
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

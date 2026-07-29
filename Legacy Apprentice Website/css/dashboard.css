@@ -1,0 +1,2337 @@
+/* =========================================
+   LEGACY APPRENTICE DASHBOARD
+   PART 1: FOUNDATION + SIDEBAR
+========================================= */
+
+
+/* =========================================
+   RESET
+========================================= */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+
+/* =========================================
+   VARIABLES
+========================================= */
+
+:root {
+    --background: #000000;
+    --sidebar-background: #000000;
+
+    --primary: #b98255;
+    --primary-dark: #955c32;
+
+    --text: #fff0d6;
+    --muted: #c8b7a5;
+
+    --sidebar-width: clamp(250px, 19vw, 310px);
+}
+
+
+/* =========================================
+   BODY
+========================================= */
+
+body {
+    overflow: hidden;
+
+    background: var(--background);
+    color: var(--text);
+
+    font-family: "Oswald", sans-serif;
+}
+
+
+/* =========================================
+   FULL DASHBOARD
+========================================= */
+
+.dashboard-layout {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: var(--sidebar-width) 1fr;
+
+    width: 100vw;
+    height: 100vh;
+
+    overflow: hidden;
+
+    background: var(--background);
+}
+
+
+/* =========================================
+   SHARED LANDING-PAGE BACKGROUND
+========================================= */
+
+.smoke-canvas {
+    position: fixed;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 0;
+
+    opacity: 1;
+
+    pointer-events: none;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: var(--sidebar-width);
+    height: 100vh;
+
+    padding: 38px 26px;
+
+    background: rgba(0, 0, 0, 0);
+
+    z-index: 10;
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   SIDEBAR HEADER
+========================================= */
+
+.sidebar__header {
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* =========================================
+   BRAND
+========================================= */
+
+.sidebar__brand {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    text-decoration: none;
+}
+
+
+.sidebar__brand span {
+    display: block;
+
+    font-family: "Bowlby One SC", sans-serif;
+
+    font-size: clamp(1.8rem, 2.2vw, 2.8rem);
+    font-weight: 400;
+
+    line-height: 1.08;
+
+    text-transform: uppercase;
+
+    color: var(--primary);
+}
+
+
+.sidebar__label {
+    margin-top: 24px;
+
+    font-family: "Squada One", sans-serif;
+
+    font-size: clamp(1.35rem, 1.55vw, 1.8rem);
+    font-weight: 400;
+
+    letter-spacing: 0.03em;
+
+    text-transform: uppercase;
+
+    color: var(--text);
+}
+
+
+/* =========================================
+   SIDEBAR NAVIGATION
+========================================= */
+
+.sidebar__navigation {
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+
+    margin-top: 70px;
+    margin-left: -26px;
+
+    width: calc(100% + 52px);
+}
+
+
+/* =========================================
+   NAVIGATION ITEM
+========================================= */
+
+.nav-item {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 66px;
+
+    padding: 12px 30px;
+
+    border: 0;
+    outline: 0;
+
+    background: transparent;
+
+    color: var(--text);
+
+    cursor: pointer;
+
+    isolation: isolate;
+}
+
+
+.nav-item span {
+    position: relative;
+
+    z-index: 2;
+
+    font-family: "Squada One", sans-serif;
+
+    font-size: clamp(1.35rem, 1.7vw, 1.9rem);
+    font-weight: 400;
+
+    letter-spacing: 0.02em;
+
+    text-transform: uppercase;
+
+    transition:
+        color 180ms ease,
+        transform 180ms ease;
+}
+
+
+.nav-item:hover span {
+    color: var(--primary);
+
+    transform: translateX(3px);
+}
+
+
+/* =========================================
+   ACTIVE NAVIGATION ASSET
+========================================= */
+
+.nav-item.active::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        url("../assets/elements/nav-active.svg")
+        center / 100% 100%
+        no-repeat;
+
+    z-index: 1;
+}
+
+
+.nav-item.active span {
+    color: var(--text);
+}
+
+
+.nav-item.active:hover span {
+    color: var(--text);
+
+    transform: none;
+}
+
+
+/* =========================================
+   LEGACY APPRENTICE DASHBOARD
+   PART 2: DASHBOARD CONTENT
+========================================= */
+
+
+/* =========================================
+   DASHBOARD VIEW
+========================================= */
+
+#dashboard-view {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    padding:
+        clamp(80px, 5vh, 58px)
+        clamp(42px, 4.5vw, 70px);
+
+    overflow-y: auto;
+}
+
+
+/* =========================================
+   INTRO SECTION
+========================================= */
+
+.dashboard-intro {
+    width: 100%;
+    max-width: 760px;
+}
+
+
+.dashboard-intro h1 {
+    display: flex;
+    flex-direction: column;
+
+    font-family: "Bowlby One SC", sans-serif;
+
+    font-size: clamp(3rem, 4.4vw, 4.8rem);
+    font-weight: 400;
+
+    line-height: 1.02;
+
+    text-transform: uppercase;
+
+    color: var(--primary);
+
+    text-shadow:
+        0 2px 0 rgba(0, 0, 0, 0.32),
+        1px 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+
+.dashboard-intro__welcome {
+    margin-top: 30px;
+
+    font-family: "Squada One", sans-serif;
+
+    font-size: clamp(1.25rem, 1.7vw, 1.7rem);
+    font-weight: 400;
+
+    color: var(--text);
+}
+
+
+.dashboard-intro__description {
+    max-width: 680px;
+
+    margin-top: 20px;
+
+    font-family: "Oswald", sans-serif;
+
+    font-size: clamp(0.9rem, 1.1vw, 1.05rem);
+    font-weight: 400;
+
+    line-height: 1.55;
+
+    color: var(--muted);
+}
+
+
+/* =========================================
+   MODE GRID
+========================================= */
+
+.mode-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 220px));
+
+    justify-content: start;
+    align-items: center;
+
+    gap: clamp(28px, 3vw, 48px);
+
+    width: 100%;
+
+    margin-top: clamp(40px, 4vh, 42px);
+}
+
+
+/* =========================================
+   MODE CARD
+========================================= */
+
+.mode-card {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    padding: 0;
+
+    border: 0;
+    outline: 0;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    appearance: none;
+}
+
+.mode-card__circle,
+.mode-card__button {
+    transition:
+        transform 180ms ease,
+        filter 180ms ease;
+}
+
+.mode-card:hover .mode-card__circle {
+    transform: scale(1.025);
+    filter: brightness(1.06);
+}
+
+.mode-card:hover .mode-card__button {
+    transform:
+        translate(-50%, -50%)
+        scale(1.025);
+}
+
+.mode-card:active .mode-card__circle {
+    transform: scale(.98);
+}
+
+.mode-card:active .mode-card__button {
+    transform:
+        translate(-50%, -50%)
+        scale(.98);
+}
+
+
+/* =========================================
+   MODE CIRCLE SVG
+========================================= */
+
+.mode-card__circle {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+/* =========================================
+   MODE BUTTON SVG
+========================================= */
+
+.mode-card__button {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 95%;
+
+    pointer-events: none;
+}
+
+
+.mode-card__button img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+
+.mode-card__button span {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 90%;
+
+    font-family: "Squada One", sans-serif;
+
+    font-size: clamp(1.5rem, 1.35vw, 1.45rem);
+    font-weight: 400;
+
+    line-height: 1;
+
+    letter-spacing: 0.02em;
+
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    color: var(--text);
+}
+
+
+/* =========================================
+   WAITING STATUS
+========================================= */
+
+.robot-waiting-status {
+    margin-top: clamp(22px, 3vh, 35px);
+
+    font-family: "Oswald", sans-serif;
+
+    font-size: clamp(0.95rem, 1.1vw, 1.08rem);
+    font-weight: 500;
+
+    letter-spacing: 0.035em;
+
+    color: var(--text);
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .mode-grid {
+        grid-template-columns: repeat(3, minmax(0, 190px));
+
+        gap: 25px;
+    }
+
+}
+
+
+@media (max-width: 850px) {
+
+    #dashboard-view {
+        padding: 38px 30px;
+    }
+
+    .mode-grid {
+        grid-template-columns: repeat(2, minmax(0, 200px));
+    }
+
+}
+
+
+@media (max-width: 590px) {
+
+    .dashboard-intro h1 {
+        font-size: clamp(2.6rem, 12vw, 3.8rem);
+    }
+
+    .mode-grid {
+        grid-template-columns: minmax(0, 230px);
+
+        justify-content: center;
+    }
+
+}
+
+/* =========================================
+   LEGACY APPRENTICE DASHBOARD
+   PART 3: FLAT CONTROL PAGE
+========================================= */
+
+
+/* =========================================
+   CONTROL PAGE
+========================================= */
+
+#control-view {
+    padding:
+        clamp(26px, 3.5vh, 42px)
+        clamp(38px, 4.5vw, 68px)
+        22px;
+
+    overflow: hidden;
+}
+
+
+#control-view.active {
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+}
+
+
+/* =========================================
+   CONTROL WORKSPACE
+========================================= */
+
+.control-workspace {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.35fr)
+        minmax(310px, 0.8fr);
+
+    gap: clamp(30px, 4vw, 56px);
+
+    flex: 1;
+
+    min-height: 0;
+
+    margin-top: clamp(16px, 2.3vh, 25px);
+}
+
+
+/* =========================================
+   SHARED CONTROL HEADING
+========================================= */
+
+.control-heading {
+    display: flex;
+
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding-bottom: 12px;
+
+    border-bottom:
+        1px solid rgba(185, 130, 85, 0.28);
+}
+
+
+.control-heading h2 {
+    font-family: "Squada One", sans-serif;
+
+    font-size: clamp(1.35rem, 1.8vw, 1.8rem);
+    font-weight: 400;
+
+    letter-spacing: 0.02em;
+
+    text-transform: uppercase;
+
+    color: var(--primary);
+}
+
+
+.control-heading p {
+    margin-top: 3px;
+
+    font-family: "Oswald", sans-serif;
+
+    font-size: 0.86rem;
+    font-weight: 400;
+
+    color: rgba(200, 183, 165, 0.58);
+}
+
+
+.control-heading__state {
+    padding-bottom: 2px;
+
+    font-family: "Oswald", sans-serif;
+
+    font-size: 0.78rem;
+    font-weight: 500;
+
+    letter-spacing: 0.08em;
+
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    color: rgba(185, 130, 85, 0.7);
+}
+
+
+.control-heading--compact {
+    align-items: flex-start;
+}
+
+
+/* =========================================
+   CAMERA AREA
+========================================= */
+
+.control-camera-area {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 0;
+}
+
+
+/* The camera is the only framed area */
+
+.camera-frame {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1;
+
+    min-height: 0;
+
+    margin-top: 12px;
+
+    border: 1px solid rgba(185, 130, 85, 0.25);
+    border-radius: 4px;
+
+    background: rgba(6, 6, 6, 0.48);
+
+    overflow: hidden;
+
+    text-align: center;
+}
+
+
+/* Small corner marks */
+
+.camera-frame::before,
+.camera-frame::after {
+    content: "";
+
+    position: absolute;
+
+    width: 34px;
+    height: 34px;
+
+    pointer-events: none;
+}
+
+
+.camera-frame::before {
+    left: 12px;
+    top: 12px;
+
+    border-left:
+        2px solid rgba(185, 130, 85, 0.3);
+
+    border-top:
+        2px solid rgba(185, 130, 85, 0.3);
+}
+
+
+.camera-frame::after {
+    right: 12px;
+    bottom: 12px;
+
+    border-right:
+        2px solid rgba(185, 130, 85, 0.3);
+
+    border-bottom:
+        2px solid rgba(185, 130, 85, 0.3);
+}
+
+
+/* =========================================
+   CAMERA EMPTY MESSAGE
+========================================= */
+
+.camera-frame__message {
+    max-width: 330px;
+
+    padding: 24px;
+}
+
+
+.camera-frame__message strong {
+    display: block;
+
+    font-family: "Squada One", sans-serif;
+
+    font-size: clamp(1.25rem, 1.7vw, 1.65rem);
+    font-weight: 400;
+
+    letter-spacing: 0.03em;
+
+    text-transform: uppercase;
+
+    color: rgba(185, 130, 85, 0.56);
+}
+
+
+.camera-frame__message p {
+    margin-top: 7px;
+
+    font-family: "Oswald", sans-serif;
+
+    font-size: 0.9rem;
+
+    line-height: 1.5;
+
+    color: rgba(200, 183, 165, 0.44);
+}
+
+
+/* =========================================
+   CONTROL TOOLS
+========================================= */
+
+.control-tools {
+    min-width: 0;
+    min-height: 0;
+
+    padding-right: 7px;
+
+    overflow-y: auto;
+}
+
+
+/* =========================================
+   CONTROL BLOCK
+========================================= */
+
+.control-block {
+    padding-bottom: 18px;
+}
+
+.control-divider {
+    width: 100%;
+    height: 1px;
+
+    margin:
+        0
+        0
+        18px;
+
+    background: rgba(185, 130, 85, 0.2);
+}
+
+.movement-pad {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(86px, 1fr));
+
+    grid-template-rows:
+        repeat(3, 46px);
+
+    gap: 8px;
+
+    width: 100%;
+    max-width: 430px;
+
+    margin-top: 16px;
+
+    opacity: 0.46;
+
+    pointer-events: none;
+}
+
+
+
+/* Button positions */
+
+.movement-forward {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+
+.movement-left {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+
+.movement-stop {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+
+.movement-right {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+
+.movement-backward {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+
+/* =========================================
+   WOODEN CONTROL BUTTONS
+========================================= */
+
+.robot-control-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 48px;
+
+    padding:
+        8px
+        12px;
+
+    border: 0;
+    outline: 0;
+
+    background:
+        url("../assets/elements/button.svg")
+        center / 100% 100%
+        no-repeat;
+
+    font-family: "Squada One", sans-serif;
+
+    font-size: clamp(0.84rem, 1vw, 1rem);
+    font-weight: 400;
+
+    letter-spacing: 0.025em;
+
+    text-align: center;
+    text-transform: uppercase;
+
+    color: var(--text);
+
+    cursor: not-allowed;
+
+    opacity: 1;
+}
+
+
+/* Stop remains visually clearer */
+
+.movement-stop {
+    filter:
+        brightness(0.82)
+        saturate(0.8);
+}
+
+
+/* =========================================
+   ARM CONTROLS
+========================================= */
+
+.arm-control-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(115px, 1fr));
+
+    gap: 9px;
+
+    margin-top: 16px;
+
+    opacity: 0.46;
+
+    pointer-events: none;
+}
+
+.arm-control-grid .robot-control-button {
+    min-height: 44px;
+}
+
+
+/* =========================================
+   RESPONSIVE CONTROL PAGE
+========================================= */
+
+@media (max-width: 1050px) {
+
+    #control-view {
+        overflow-y: auto;
+    }
+
+
+    #control-view.active {
+        display: block;
+        height: auto;
+    }
+
+
+    .control-workspace {
+        display: block;
+
+        min-height: auto;
+    }
+
+
+    .camera-frame {
+        height: 340px;
+        min-height: 340px;
+    }
+
+
+    .control-tools {
+    min-width: 0;
+    min-height: 0;
+
+    padding-right: 7px;
+    padding-bottom: 6px;
+
+    overflow-y: auto;
+}
+
+
+    .movement-pad {
+        max-width: 460px;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    #control-view {
+        padding:
+            80px
+            20px
+            28px;
+    }
+
+
+    .control-heading {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 7px;
+    }
+
+
+    .control-heading__state {
+        padding-bottom: 0;
+    }
+
+
+    .camera-frame {
+        height: 280px;
+        min-height: 280px;
+    }
+
+
+    .movement-pad {
+        grid-template-columns:
+            repeat(3, minmax(70px, 1fr));
+
+        gap: 8px;
+    }
+
+
+    .robot-control-button {
+        padding:
+            7px
+            8px;
+
+        font-size: 0.82rem;
+    }
+
+
+    .arm-control-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* =========================================
+   LEGACY APPRENTICE DASHBOARD
+   PART 4: FLAT ASSISTANT PAGE
+========================================= */
+
+
+/* =========================================
+   ASSISTANT PAGE
+========================================= */
+
+#assistant-view {
+    padding:
+        clamp(26px, 3.5vh, 42px)
+        clamp(38px, 4.5vw, 68px)
+        22px;
+
+    overflow: hidden;
+}
+
+
+#assistant-view.active {
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+}
+
+
+/* =========================================
+   ASSISTANT WORKSPACE
+========================================= */
+
+.assistant-workspace {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    min-height: 0;
+
+    margin-top:
+        clamp(16px, 2.3vh, 25px);
+}
+
+
+/* =========================================
+   SHARED SECTION HEADING
+========================================= */
+
+.assistant-section-heading {
+    display: flex;
+
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding-bottom: 11px;
+
+    border-bottom:
+        1px solid rgba(185, 130, 85, 0.28);
+}
+
+
+.assistant-section-heading h2 {
+    font-family: "Squada One", sans-serif;
+
+    font-size:
+        clamp(1.35rem, 1.8vw, 1.8rem);
+
+    font-weight: 400;
+
+    letter-spacing: 0.02em;
+
+    text-transform: uppercase;
+
+    color: var(--primary);
+}
+
+
+.assistant-section-heading p {
+    margin-top: 3px;
+
+    font-family: "Oswald", sans-serif;
+
+    font-size: 0.86rem;
+
+    color:
+        rgba(200, 183, 165, 0.58);
+}
+
+
+.assistant-section-heading__state {
+    padding-bottom: 2px;
+
+    font-family: "Oswald", sans-serif;
+
+    font-size: 0.78rem;
+    font-weight: 500;
+
+    letter-spacing: 0.08em;
+
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    color:
+        rgba(185, 130, 85, 0.7);
+}
+
+
+/* =========================================
+   CAPABILITIES
+========================================= */
+
+.assistant-capabilities-list {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 0;
+
+    margin-top: 15px;
+    margin-bottom: 18px;
+}
+
+
+.assistant-capability {
+    display: grid;
+
+    grid-template-columns: 38px 1fr;
+
+    gap: 12px;
+
+    min-width: 0;
+
+    padding:
+        4px
+        clamp(16px, 2vw, 28px);
+}
+
+
+.assistant-capability:first-child {
+    padding-left: 0;
+}
+
+
+.assistant-capability:not(:last-child) {
+    border-right:
+        1px solid rgba(185, 130, 85, 0.18);
+}
+
+
+.assistant-capability__number {
+    font-family: "Squada One", sans-serif;
+
+    font-size: 1rem;
+
+    color:
+        rgba(185, 130, 85, 0.65);
+}
+
+
+.assistant-capability h3 {
+    font-family: "Squada One", sans-serif;
+
+    font-size: 1.08rem;
+    font-weight: 400;
+
+    letter-spacing: 0.02em;
+
+    text-transform: uppercase;
+
+    color: var(--text);
+}
+
+
+.assistant-capability p {
+    margin-top: 3px;
+
+    font-family: "Oswald", sans-serif;
+
+    font-size: 0.8rem;
+
+    line-height: 1.42;
+
+    color:
+        rgba(200, 183, 165, 0.52);
+}
+
+
+/* =========================================
+   CONVERSATION FRAME
+========================================= */
+
+.assistant-conversation {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    min-height: 0;
+
+    border:
+        1px solid rgba(185, 130, 85, 0.25);
+
+    border-radius: 4px;
+
+    background:
+        rgba(6, 6, 6, 0.42);
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   CONVERSATION HEADER
+========================================= */
+
+.assistant-conversation__header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 58px;
+
+    padding:
+        10px
+        18px;
+
+    border-bottom:
+        1px solid rgba(185, 130, 85, 0.2);
+}
+
+
+.assistant-conversation__header h2 {
+    font-family: "Squada One", sans-serif;
+
+    font-size: 1.28rem;
+    font-weight: 400;
+
+    letter-spacing: 0.02em;
+
+    text-transform: uppercase;
+
+    color: var(--primary);
+}
+
+
+.assistant-conversation__header p {
+    margin-top: 1px;
+
+    font-family: "Oswald", sans-serif;
+
+    font-size: 0.76rem;
+
+    letter-spacing: 0.04em;
+
+    color:
+        rgba(200, 183, 165, 0.48);
+}
+
+
+/* =========================================
+   MESSAGE AREA
+========================================= */
+
+.assistant-message-area {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex: 1;
+
+    min-height: 0;
+
+    padding: 22px;
+
+    overflow-y: auto;
+
+    text-align: center;
+}
+
+
+/* Corner details */
+
+.assistant-message-area::before,
+.assistant-message-area::after {
+    content: "";
+
+    position: absolute;
+
+    width: 30px;
+    height: 30px;
+
+    pointer-events: none;
+}
+
+
+.assistant-message-area::before {
+    left: 12px;
+    top: 12px;
+
+    border-left:
+        2px solid rgba(185, 130, 85, 0.22);
+
+    border-top:
+        2px solid rgba(185, 130, 85, 0.22);
+}
+
+
+.assistant-message-area::after {
+    right: 12px;
+    bottom: 12px;
+
+    border-right:
+        2px solid rgba(185, 130, 85, 0.22);
+
+    border-bottom:
+        2px solid rgba(185, 130, 85, 0.22);
+}
+
+
+/* =========================================
+   EMPTY MESSAGE
+========================================= */
+
+.assistant-empty-message {
+    max-width: 390px;
+}
+
+
+.assistant-empty-message strong {
+    display: block;
+
+    font-family: "Squada One", sans-serif;
+
+    font-size:
+        clamp(1.25rem, 1.7vw, 1.65rem);
+
+    font-weight: 400;
+
+    letter-spacing: 0.03em;
+
+    text-transform: uppercase;
+
+    color:
+        rgba(185, 130, 85, 0.56);
+}
+
+
+.assistant-empty-message p {
+    margin-top: 6px;
+
+    font-family: "Oswald", sans-serif;
+
+    font-size: 0.88rem;
+
+    line-height: 1.48;
+
+    color:
+        rgba(200, 183, 165, 0.44);
+}
+
+
+/* =========================================
+   MESSAGE COMPOSER
+========================================= */
+
+.assistant-composer {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        120px;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding:
+        11px
+        14px;
+
+    border-top:
+        1px solid rgba(185, 130, 85, 0.2);
+}
+
+
+/* =========================================
+   MESSAGE INPUT
+========================================= */
+
+.assistant-composer input {
+    width: 100%;
+    height: 46px;
+
+    padding:
+        0
+        15px;
+
+    border: 0;
+    border-bottom:
+        1px solid rgba(185, 130, 85, 0.3);
+
+    outline: 0;
+
+    background: transparent;
+
+    font-family: "Oswald", sans-serif;
+
+    font-size: 0.92rem;
+
+    color: var(--text);
+}
+
+
+.assistant-composer input::placeholder {
+    color:
+        rgba(200, 183, 165, 0.43);
+
+    opacity: 1;
+}
+
+
+.assistant-composer input:disabled {
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   WOODEN SEND BUTTON
+========================================= */
+
+.assistant-send-button {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 120px;
+    height: 46px;
+
+    padding: 0;
+
+    border: 0;
+    outline: 0;
+
+    background: transparent;
+
+    opacity: 0.46;
+
+    cursor: not-allowed;
+}
+
+
+.assistant-send-button img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: fill;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+
+.assistant-send-button span {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    font-family: "Squada One", sans-serif;
+
+    font-size: 1rem;
+
+    letter-spacing: 0.03em;
+
+    text-transform: uppercase;
+
+    color: var(--text);
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   ACCESSIBILITY LABEL
+========================================= */
+
+.visually-hidden {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip: rect(0, 0, 0, 0);
+
+    white-space: nowrap;
+
+    border: 0;
+}
+
+
+/* =========================================
+   RESPONSIVE ASSISTANT PAGE
+========================================= */
+
+@media (max-width: 900px) {
+
+    #assistant-view {
+        overflow-y: auto;
+    }
+
+
+    #assistant-view.active {
+        display: block;
+
+        height: auto;
+    }
+
+
+    .assistant-workspace {
+        min-height: auto;
+    }
+
+
+    .assistant-capabilities-list {
+        grid-template-columns: 1fr;
+
+        gap: 14px;
+    }
+
+
+    .assistant-capability {
+        padding:
+            0
+            0
+            14px;
+    }
+
+
+    .assistant-capability:not(:last-child) {
+        border-right: 0;
+
+        border-bottom:
+            1px solid rgba(185, 130, 85, 0.16);
+    }
+
+
+    .assistant-conversation {
+        min-height: 430px;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    #assistant-view {
+        padding:
+            80px
+            20px
+            28px;
+    }
+
+
+    .assistant-section-heading {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 7px;
+    }
+
+
+    .assistant-section-heading__state {
+        padding-bottom: 0;
+    }
+
+
+    .assistant-composer {
+        grid-template-columns: 1fr;
+    }
+
+
+    .assistant-send-button {
+        width: 100%;
+    }
+
+}
+
+/* =========================================
+   LEGACY APPRENTICE DASHBOARD
+   PART 5: FLAT LEARNING PAGE
+========================================= */
+
+
+/* =========================================
+   LEARNING PAGE
+========================================= */
+
+#learning-view {
+    padding:
+        clamp(26px, 3.5vh, 42px)
+        clamp(38px, 4.5vw, 68px)
+        22px;
+
+    overflow: hidden;
+}
+
+
+#learning-view.active {
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+}
+
+
+/* =========================================
+   LEARNING WORKSPACE
+========================================= */
+
+.learning-workspace {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    min-height: 0;
+
+    margin-top:
+        clamp(16px, 2.3vh, 25px);
+}
+
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.learning-section-heading {
+    display: flex;
+
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding-bottom: 11px;
+
+    border-bottom:
+        1px solid rgba(185, 130, 85, 0.28);
+}
+
+
+.learning-section-heading h2 {
+    font-family: "Squada One", sans-serif;
+
+    font-size:
+        clamp(1.35rem, 1.8vw, 1.8rem);
+
+    font-weight: 400;
+
+    letter-spacing: 0.02em;
+
+    text-transform: uppercase;
+
+    color: var(--primary);
+}
+
+
+.learning-section-heading p {
+    margin-top: 3px;
+
+    font-family: "Oswald", sans-serif;
+
+    font-size: 0.86rem;
+
+    color:
+        rgba(200, 183, 165, 0.58);
+}
+
+
+.learning-section-heading__state {
+    padding-bottom: 2px;
+
+    font-family: "Oswald", sans-serif;
+
+    font-size: 0.78rem;
+    font-weight: 500;
+
+    letter-spacing: 0.08em;
+
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    color:
+        rgba(185, 130, 85, 0.7);
+}
+
+
+/* =========================================
+   LEARNING PROCESS
+========================================= */
+
+.learning-process-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 0;
+
+    margin-top: 15px;
+    margin-bottom: 18px;
+}
+
+
+.learning-process-step {
+    display: grid;
+
+    grid-template-columns: 40px 1fr;
+
+    gap: 12px;
+
+    min-width: 0;
+
+    padding:
+        4px
+        clamp(16px, 2vw, 28px);
+}
+
+
+.learning-process-step:first-child {
+    padding-left: 0;
+}
+
+
+.learning-process-step:not(:last-child) {
+    border-right:
+        1px solid rgba(185, 130, 85, 0.18);
+}
+
+
+.learning-process-step__number {
+    font-family: "Squada One", sans-serif;
+
+    font-size: 1rem;
+
+    color:
+        rgba(185, 130, 85, 0.65);
+}
+
+
+.learning-process-step h3 {
+    font-family: "Squada One", sans-serif;
+
+    font-size: 1.08rem;
+    font-weight: 400;
+
+    letter-spacing: 0.02em;
+
+    text-transform: uppercase;
+
+    color: var(--text);
+}
+
+
+.learning-process-step p {
+    margin-top: 3px;
+
+    font-family: "Oswald", sans-serif;
+
+    font-size: 0.8rem;
+
+    line-height: 1.42;
+
+    color:
+        rgba(200, 183, 165, 0.52);
+}
+
+
+/* =========================================
+   SESSION AREA
+========================================= */
+
+.learning-session-area {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    min-height: 0;
+
+    border:
+        1px solid rgba(185, 130, 85, 0.25);
+
+    border-radius: 4px;
+
+    background:
+        rgba(6, 6, 6, 0.42);
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   SESSION HEADER
+========================================= */
+
+.learning-session-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 58px;
+
+    padding:
+        10px
+        18px;
+
+    border-bottom:
+        1px solid rgba(185, 130, 85, 0.2);
+}
+
+
+.learning-session-header h2 {
+    font-family: "Squada One", sans-serif;
+
+    font-size: 1.28rem;
+    font-weight: 400;
+
+    letter-spacing: 0.02em;
+
+    text-transform: uppercase;
+
+    color: var(--primary);
+}
+
+
+.learning-session-header p {
+    margin-top: 1px;
+
+    font-family: "Oswald", sans-serif;
+
+    font-size: 0.76rem;
+
+    letter-spacing: 0.04em;
+
+    color:
+        rgba(200, 183, 165, 0.48);
+}
+
+
+/* =========================================
+   EMPTY SESSION FRAME
+========================================= */
+
+.learning-session-frame {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    flex: 1;
+
+    min-height: 0;
+
+    padding: 22px;
+
+    overflow-y: auto;
+
+    text-align: center;
+}
+
+
+/* Workshop-style corner marks */
+
+.learning-session-frame::before,
+.learning-session-frame::after {
+    content: "";
+
+    position: absolute;
+
+    width: 30px;
+    height: 30px;
+
+    pointer-events: none;
+}
+
+
+.learning-session-frame::before {
+    left: 12px;
+    top: 12px;
+
+    border-left:
+        2px solid rgba(185, 130, 85, 0.22);
+
+    border-top:
+        2px solid rgba(185, 130, 85, 0.22);
+}
+
+
+.learning-session-frame::after {
+    right: 12px;
+    bottom: 12px;
+
+    border-right:
+        2px solid rgba(185, 130, 85, 0.22);
+
+    border-bottom:
+        2px solid rgba(185, 130, 85, 0.22);
+}
+
+
+/* =========================================
+   NOTEBOOK MARK
+========================================= */
+
+.learning-notebook-mark {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    width: 105px;
+    height: 125px;
+
+    padding:
+        27px
+        15px
+        15px
+        25px;
+
+    border:
+        1px solid rgba(185, 130, 85, 0.18);
+
+    opacity: 0.55;
+}
+
+
+.learning-notebook-mark::before {
+    content: "";
+
+    position: absolute;
+
+    left: 16px;
+    top: 0;
+
+    width: 1px;
+    height: 100%;
+
+    background:
+        rgba(185, 130, 85, 0.16);
+}
+
+
+.learning-notebook-mark span {
+    display: block;
+
+    width: 100%;
+    height: 1px;
+
+    background:
+        rgba(185, 130, 85, 0.2);
+}
+
+
+.learning-notebook-mark span:nth-child(2) {
+    width: 78%;
+}
+
+
+.learning-notebook-mark span:nth-child(3) {
+    width: 90%;
+}
+
+
+.learning-notebook-mark span:nth-child(4) {
+    width: 66%;
+}
+
+
+/* =========================================
+   EMPTY MESSAGE
+========================================= */
+
+.learning-empty-message {
+    max-width: 440px;
+
+    margin-top: 18px;
+}
+
+
+.learning-empty-message strong {
+    display: block;
+
+    font-family: "Squada One", sans-serif;
+
+    font-size:
+        clamp(1.25rem, 1.7vw, 1.65rem);
+
+    font-weight: 400;
+
+    letter-spacing: 0.03em;
+
+    text-transform: uppercase;
+
+    color:
+        rgba(185, 130, 85, 0.56);
+}
+
+
+.learning-empty-message p {
+    margin-top: 6px;
+
+    font-family: "Oswald", sans-serif;
+
+    font-size: 0.88rem;
+
+    line-height: 1.48;
+
+    color:
+        rgba(200, 183, 165, 0.44);
+}
+
+
+/* =========================================
+   RESPONSIVE LEARNING PAGE
+========================================= */
+
+@media (max-width: 900px) {
+
+    #learning-view {
+        overflow-y: auto;
+    }
+
+
+    #learning-view.active {
+        display: block;
+
+        height: auto;
+    }
+
+
+    .learning-workspace {
+        min-height: auto;
+    }
+
+
+    .learning-process-grid {
+        grid-template-columns: 1fr;
+
+        gap: 14px;
+    }
+
+
+    .learning-process-step {
+        padding:
+            0
+            0
+            14px;
+    }
+
+
+    .learning-process-step:not(:last-child) {
+        border-right: 0;
+
+        border-bottom:
+            1px solid rgba(185, 130, 85, 0.16);
+    }
+
+
+    .learning-session-area {
+        min-height: 430px;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    #learning-view {
+        padding:
+            80px
+            20px
+            28px;
+    }
+
+
+    .learning-section-heading {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 7px;
+    }
+
+
+    .learning-section-heading__state {
+        padding-bottom: 0;
+    }
+
+
+    .learning-session-header {
+        padding:
+            11px
+            14px;
+    }
+
+
+    .learning-notebook-mark {
+        width: 92px;
+        height: 110px;
+    }
+
+}
+
+/* =========================================
+   KEEP OUTER PANELS INSIDE VIEWPORT
+========================================= */
+
+#learning-view.active {
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+
+    overflow: hidden;
+}
+
+
+/* Layout occupies only the remaining space
+   beneath the page heading */
+
+.learning-layout {
+    flex: 1;
+
+    min-height: 0;
+
+    margin-top: clamp(22px, 3vh, 36px);
+
+    align-items: stretch;
+}
+
+
+/* Main outer boxes */
+
+.learning-sessions,
+.learning-process {
+    min-height: 0;
+    max-height: 100%;
+}
+
+
+/* Allow content to scroll inside a panel
+   instead of pushing the panel below the screen */
+
+.learning-sessions,
+.learning-process {
+    overflow-y: auto;
+}
+
+/* =========================================
+   SELECTED ROBOT MODE
+========================================= */
+
+.mode-card__status {
+    position: absolute;
+
+    left: 50%;
+    bottom: -24px;
+
+    transform: translateX(-50%);
+
+    font-family: "Oswald", sans-serif;
+
+    font-size: 0.78rem;
+    font-weight: 600;
+
+    letter-spacing: 0.1em;
+
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    color: var(--primary);
+
+    opacity: 0;
+
+    transition: opacity 180ms ease;
+
+    pointer-events: none;
+}
+
+
+.mode-card.selected .mode-card__circle {
+    transform: scale(1.035);
+
+    filter:
+        brightness(1.12)
+        drop-shadow(0 0 12px rgba(185, 130, 85, 0.5));
+}
+
+
+.mode-card.selected .mode-card__button {
+    transform:
+        translate(-50%, -50%)
+        scale(1.045);
+
+    filter: brightness(1.1);
+}
+
+
+.mode-card.selected .mode-card__status {
+    opacity: 1;
+}
+
+
+/* Thin selected ring */
+
+.mode-card.selected::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 3%;
+
+    border: 0px solid rgba(185, 130, 85, 0.55);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0px rgba(185, 130, 85, 0.2);
+
+    pointer-events: none;
+}
